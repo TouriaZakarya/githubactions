@@ -46,7 +46,7 @@ jobs:
         run: pip install -r requirements.txt
       # 4. Lance les tests avec pytest
       #    Si un test échoue, le job s'arrête ici en erreur
-      - name: Lancer les tests
+      - name: self-hosted
         run: pytest -q
       - name: Vérifier le style avec flake8
         run: |
@@ -59,7 +59,7 @@ jobs:
   build:
     # "needs" crée une dépendance : build attend test
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       # 1. Récupère le code (chaque job a son propre runner vierge)
       - name: Récupérer le code
